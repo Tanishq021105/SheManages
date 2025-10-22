@@ -8,11 +8,11 @@ const app = express();
 const ideaRoutes = require("./routes/ideaRoutes");
 
 app.use(
-  cors({
-    origin: ["https://projectshemanages.vercel.app", "http://localhost:5173"],
-    methods: ["POST", "GET", "PUT", "DELETE"],
-    credentials: true,
-  })
+    cors({
+        origin: "https: //she-manages.vercel.app/",
+        methods: ["POST", "GET", "PUT", "DELETE"],
+        credentials: true,
+    })
 );
 
 dotenv.config();
@@ -23,10 +23,10 @@ const URI = process.env.MongoDBURI;
 
 // connect to mongoDB
 try {
-  mongoose.connect(URI);
-  console.log("Connected to mongoDB");
+    mongoose.connect(URI);
+    console.log("Connected to mongoDB");
 } catch (error) {
-  console.log("Error: ", error);
+    console.log("Error: ", error);
 }
 
 app.use("/api/ideas", ideaRoutes);
@@ -34,7 +34,7 @@ app.use("/user", userRoute);
 app.use("/products", productRoutes);
 
 app.listen(PORT, () => {
-  console.log(`Server is listening on port ${PORT}`);
+    console.log(`Server is listening on port ${PORT}`);
 });
 
 // http://localhost:8080/api/ideas/
